@@ -22,11 +22,10 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      # 3. Set up Flutter
+      # 3. Set up Flutter (Uses latest stable to match your project dependencies)
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.22.x' # Or use 'stable'
           channel: 'stable'
           cache: true
 
@@ -34,13 +33,13 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # 5. Build the APK
+      # 5. Build the APK (Bypasses keystore requirements and handles custom icons)
       - name: Build APK
-        run: flutter build apk --release --no-tree-shake-icons
+        run: flutter build apk --debug --no-tree-shake-icons
 
       # 6. Upload the built file so you can download it
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
