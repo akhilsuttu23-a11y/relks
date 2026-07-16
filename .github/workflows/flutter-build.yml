@@ -1,38 +1,45 @@
-name: Build Flutter APK
+name: Flutter Build APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Project
+      # 1. Checkout the code from repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      # 2. Set up Java (Required for Android builds)
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: 17
+          distribution: 'zulu'
+          java-version: '17'
 
-      - name: Setup Flutter
+      # 3. Set up Flutter
+      - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.32.5"
-          channel: stable
+          flutter-version: '3.22.x' # Or use 'stable'
+          channel: 'stable'
           cache: true
 
-      - name: Install Dependencies
+      # 4. Get dependencies
+      - name: Install dependencies
         run: flutter pub get
 
+      # 5. Build the APK
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-tree-shake-icons
 
-      - name: Upload APK
+      # 6. Upload the built file so you can download it
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-apk
